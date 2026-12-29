@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Mawja / Live visuals</title>
+<meta name="description" content="Six programmable visuals for live rehearsal. Load a recording or an image directly from your device.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-16v12m4-10v8m4-6v4"/></symbol>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M3 3v6h6M3 9a9 9 0 1 1 0 6"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 18l6-7 5 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+  <div class="brand" dir="ltr"><svg width="43" height="32" viewBox="0 0 45 30" aria-hidden="true"><path d="M2 21L12 6l-2 18L23 4l-3 22L34 6l-3 18 11-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>MAWJA</div>
+  <span class="by" data-i="title">Live visuals</span>
+  <div class="tools"><button class="plain" id="lang" lang="ar">العربية</button><button class="plain" id="guide" data-i="guide">Quick guide</button></div>
+</header>
+<main>
+ <section class="instrument">
+  <section class="stage">
+   <div class="stagebar">
+    <div class="flex"><i class="status"></i><b id="now"></b><span id="mode"></span></div>
+    <div class="flex">
+     <button class="icon" id="snap"><svg><use href="#save"/></svg><span>PNG</span></button>
+     <button class="icon" id="full"><svg><use href="#expand"/></svg><span data-i="stage">Stage</span></button>
+    </div>
+   </div>
+   <div id="screen">
+    <canvas id="out" width="1280" height="720" aria-label="16:9 stage"></canvas>
+    <button id="leave" hidden data-i="exit">Exit stage</button>
+   </div>
+  </section>
+  <aside>
+   <section>
+    <div class="subhead"><h2 data-i="sound">Audio input</h2><button id="eject" class="tiny" hidden data-i="clear">Clear</button></div>
+    <button id="loadAudio" class="source"><svg><use href="#sound"/></svg><span id="fileText" data-i="load">Load audio</span><strong>+</strong></button>
+    <input id="audioFile" type="file" accept="audio/*" hidden>
+    <div id="meter" dir="ltr"><div id="bar"></div></div>
+    <div class="subhead note"><span id="audioStatus" data-i="quiet">Silent clock</span><span id="rms">0%</span></div>
+   </section>
+   <section class="knobs">
+    <div class="subhead"><h2 data-i="controls">Controls</h2><button id="reset" class="tiny"><svg><use href="#reload"/></svg><span data-i="reset">Reset</span></button></div>
+    <label for="gain"><span data-i="gain">Bass sensitivity</span><output id="gainVal"></output></label>
+    <input id="gain" type="range" min="0" max="4" step=".05" value="1">
+    <label for="speed"><span data-i="speed">Motion speed</span><output id="speedVal"></output></label>
+    <input id="speed" type="range" min="0" max="2" step=".05" value="1">
+    <label for="hand"><span data-i="hand">Pressure</span><output id="handVal"></output></label>
+    <input id="hand" type="range" min="0" max="1" step=".01" value="0">
+    <div class="subhead palette"><span data-i="accent">Accent</span><div id="swatches" class="flex" dir="ltr"></div></div>
+   </section>
+   <section class="assets">
+    <div class="subhead"><h2 id="slot">Cue 01</h2><button class="tiny" id="remove" data-i="restore" hidden>Restore shader</button></div>
+    <button id="loadImage" class="source"><svg><use href="#photo"/></svg><span id="imgText" data-i="image">Use my artwork</span><strong>+</strong></button>
+    <input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp" hidden>
+   </section>
+  </aside>
+ </section>
+ <section class="transport" dir="ltr">
+  <button class="go" id="go"><svg viewBox="0 0 16 16"><path d="M3 2l10 6-10 6z" fill="currentColor" stroke="none"/></svg><b data-i="go">Start set</b></button>
+  <button class="square" id="pause" aria-label="Pause"><span id="pauseIcon">Ⅱ</span></button>
+  <time id="clock">00:00.0</time>
+  <div class="track"><div id="ticks"></div><input id="scrub" type="range" value="0" min="0" max="60" step=".01" aria-label="Seconds"></div>
+  <span class="end">01:00</span>
+  <button class="switch" id="auto" aria-pressed="true"><i></i><span data-i="auto">Auto cues</span></button>
+  <button class="black" id="black" aria-pressed="false"><kbd>B</kbd><span id="blackText" data-i="black">Blackout</span></button>
+ </section>
+ <div class="cuehead"><h2 data-i="bank">Cue bank</h2><span data-i="hint">Choose a cue to take manual control</span></div>
+ <div id="bank" dir="ltr"></div>
+ <footer><div class="flex" dir="ltr"><span id="engine">GLSL</span><span> / </span><select id="resolution" aria-label="Output resolution" dir="ltr"><option value="1280">1280 × 720</option><option value="960">960 × 540</option><option value="640">640 × 360</option></select></div>
+ <div data-i="local">Local session · Your media stays on this device</div><span dir="ltr">MAWJA 0.1.0</span></footer>
+</main>
+</div>
+<dialog id="help">
+ <div class="subhead"><h1 data-i="guide">Quick guide</h1><button class="square" id="close" aria-label="Close">×</button></div>
+ <div id="tips"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script id="glsl" type="text/plain">/*GLSL*/</script>
+<script>/*JS*/</script>
+</body></html>
