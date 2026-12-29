@@ -1,0 +1,62 @@
+---
+layout: null
+---
+{%- comment -%}
+  Render the same standalone player on GitHub Pages. Only the website gets
+  sharing metadata and links. Mawja.html stays self-contained for offline use.
+{%- endcomment -%}
+{%- capture player -%}{% include_relative Mawja.html %}{%- endcapture -%}
+{%- capture web_head -%}
+<meta name="theme-color" content="#101112">
+<meta property="og:title" content="Mawja · موجة — Live visuals">
+<meta property="og:description" content="Play six scenes in a minute. Use your own artwork and audio, in English or Arabic.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ '/' | absolute_url }}">
+<meta property="og:image" content="https://raw.githubusercontent.com/esmeraldahossam/mawja/main/.github/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Mawja. A folded surface drawn in lime and white lines.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  .wrap a{color:var(--soft);text-underline-offset:3px}
+  .wrap a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+  .wrap a:hover{color:white}
+  #offline{order:1;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    color:var(--lime);border:1px solid #526138;padding:7px 12px;border-radius:7px;
+    text-decoration:none;font-size:13px;margin-inline-start:4px}
+  #offline:hover{background:#c5fc4210;border-color:var(--lime)}
+  #offline svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  :lang(en)>.ar,:lang(ar)>.en{display:none}
+  .project-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;
+    font-size:13px;padding:8px 6px 22px}
+  @media(max-width:550px){
+    #offline{padding:7px 9px;margin-inline-start:6px}
+    #offline svg{display:none}
+    .tools #lang,.tools #guide,#offline{font-size:12px;padding-inline:6px}
+  }
+  @media(max-width:385px){
+    #offline svg{display:block}
+    #offline span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .brand{font-size:16px;letter-spacing:.02em}
+  }
+  @media(max-width:335px){header .brand svg{display:none}}
+</style>
+</head>
+{%- endcapture -%}
+{%- capture controls -%}
+<div class="tools">
+  <a id="offline" href="./Mawja.html" download="Mawja.html">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>
+    <span class="en">Download</span><span class="ar">تنزيل</span>
+  </a>
+{%- endcapture -%}
+{%- capture links -%}
+</footer>
+<nav class="project-links">
+  <a href="./Mawja.html" download="Mawja.html"><span class="en">Download for offline use</span><span class="ar">تنزيل للاستخدام دون إنترنت</span></a>
+  <a href="https://github.com/esmeraldahossam/mawja/issues/new?template=rehearsal.yml" rel="noopener" target="_blank"><span class="en">Share feedback</span><span class="ar">شارك ملاحظاتك</span></a>
+  <a href="https://github.com/esmeraldahossam/mawja" rel="noopener" target="_blank">GitHub</a>
+</nav>
+{%- endcapture -%}
+{{ player | replace_first: '</head>', web_head | replace_first: '<div class="tools">', controls | replace_first: '</footer>', links }}
