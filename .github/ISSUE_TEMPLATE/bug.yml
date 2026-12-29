@@ -1,0 +1,38 @@
+name: Report a problem
+description: Help reproduce a problem with the player, TouchDesigner or the hand bridge.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Where did it happen?
+      options:
+        - Offline player
+        - TouchDesigner network or shader
+        - Hand bridge or OSC
+        - Build or packaging
+        - Documentation or Arabic interface
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Version and setup
+      description: Include the Mawja version, OS, browser or TouchDesigner build, and output resolution if relevant.
+      placeholder: v0.1.0, macOS, Chrome, WebGL 2, 1280 × 720
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include cue number and time. Replace personal filenames with generic names.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Omit private recordings, account details and full local paths.
+    validations:
+      required: true

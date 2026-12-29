@@ -1,0 +1,30 @@
+name: Share a rehearsal result
+description: Tell us how Mawja behaved during a real test, including a successful run.
+title: "[Rehearsal] "
+body:
+  - type: input
+    id: setup
+    attributes:
+      label: Which Mawja version and setup did you use?
+      description: List your device, browser or TouchDesigner build and the renderer shown in the player footer.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: What worked?
+      description: Tick only the checks you completed successfully.
+      options:
+        - label: Completed all six cues, then reached black at 60 seconds
+        - label: Kept the picture black across an automatic cue while audio continued
+        - label: Loaded local artwork and exported a PNG without the controls
+        - label: Used the Arabic controls and guide
+        - label: Ran the TouchDesigner network
+        - label: Controlled pressure with OSC or a webcam
+  - type: textarea
+    id: notes
+    attributes:
+      label: What were you trying to make, and where did you get stuck?
+      description: Include a timestamp for frame drops. Share links only if the work is public and yours to share.
+    validations:
+      required: true
