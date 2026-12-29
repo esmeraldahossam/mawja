@@ -1,0 +1,24 @@
+name: Check Mawja
+"on": [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify source and build the preview locally
+        run: python3 tools/package_release.py
+      - name: Check release downloads
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS.txt
